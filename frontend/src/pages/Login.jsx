@@ -1,11 +1,20 @@
-import { useRef } from "react"
+import { useEffect, useRef } from "react"
+import { useNavigate } from "react-router-dom"
 import { Link } from "react-router-dom"
 import { useAuth } from "../context/AuthContext"
 
 const Login = () => {
     const loginForm = useRef(null)
 
-    const {loginUser} = useAuth()
+    const {loginUser, user} = useAuth()
+
+    const navigate = useNavigate()
+
+    useEffect(()=>{
+        if(user){
+            navigate("/")
+        }
+    },[])
 
     const handleSubmit = async (e) => {
         e.preventDefault()
@@ -14,6 +23,13 @@ const Login = () => {
         const password = loginForm.current.password.value
 
         loginUser({email, password})
+
+        if(loginUser){
+            navigate("/")
+        }else{
+            loginUser({email, password})
+        }
+        
     }
 
   return (

@@ -8,6 +8,7 @@ export const COLLECTIONS_ID_THREADS = import.meta.env.VITE_COLLECTIONS_ID;
 export const DEV_DB_ID = import.meta.env.VITE_DB_ID;
 export const FUNCTION_ID = import.meta.env.VITE_FUNCTION_ID;
 export const BUCKET_ID_IMAGES = import.meta.env.VITE_BUCKET_ID_IMAGE;
+export const COLLECTIONS_ID_PROFILES = "68a4279200075a0d6fe3";
 
 
 client
